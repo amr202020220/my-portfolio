@@ -1,0 +1,212 @@
+/* ===== PROJECTS SECTION ===== */
+
+.projects {
+  background: linear-gradient(180deg, #020308, #050712);
+  color: #fff;
+  padding: 120px 24px;
+}
+
+.projects-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* عنوان السكشن – نفس ستايل السكاشن اللي قبل كده */
+
+.section-eyebrow {
+  color: #00e5ff;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: clamp(2.4rem, 3.5vw, 3rem);
+  margin-bottom: 16px;
+  font-weight: 800;
+}
+
+.section-title span {
+  color: #00e5ff;
+}
+
+/* وصف بسيط فوق الجريد */
+
+.projects-intro {
+  max-width: 600px;
+  margin: 0 auto 48px;
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+/* الجريد */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 26px;
+  text-align: left;
+}
+
+/* الكارت */
+
+.project-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  padding: 24px 20px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+
+  opacity: 0;
+  transform: translateY(24px);
+  animation: projectFadeUp 0.75s ease forwards;
+}
+
+/* Delay خفيف لكل كارت */
+
+.project-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.project-card:nth-child(2) {
+  animation-delay: 0.22s;
+}
+.project-card:nth-child(3) {
+  animation-delay: 0.34s;
+}
+
+/* جلو بسيط على الحواف */
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 0% 0%, rgba(0, 229, 255, 0.18), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Hover Effect */
+
+.project-card:hover {
+  transform: translateY(-10px) scale(1.01);
+  border-color: rgba(0, 229, 255, 0.6);
+  box-shadow: 0 24px 60px rgba(0, 229, 255, 0.28);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+/* محتوى الكارت */
+
+.project-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #00e5ff;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+.project-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-bottom: 14px;
+}
+
+/* Tech list */
+
+.project-tech {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-tech li {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  opacity: 0.8;
+}
+
+/* Links */
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* إعادة استخدام ستايل الأزرار */
+
+.btn {
+  display: inline-block;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease,
+    color 0.22s ease,
+    opacity 0.22s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, #00aaff, #00ffd5);
+  color: #020308;
+  box-shadow: 0 10px 26px rgba(0, 229, 255, 0.45);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #00e5ff;
+  border: 1.5px solid rgba(0, 229, 255, 0.7);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.96;
+  box-shadow: 0 16px 34px rgba(0, 229, 255, 0.4);
+}
+
+/* Animation */
+
+@keyframes projectFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .projects {
+    padding: 90px 18px;
+  }
+
+  .projects-intro {
+    margin-bottom: 34px;
+  }
+}
